@@ -1482,10 +1482,15 @@ MonoBehaviour:
   navInformObject: {fileID: 1612162393}
   navInformOKObject: {fileID: 60138535}
   extraIntroObject: {fileID: 1302206294}
+  showExtraIntroAfterNavigation: 0
   introPassthroughOverlayObject: {fileID: 0}
   introPassthroughOverlayImage: {fileID: 0}
   autoCreateIntroPassthroughOverlay: 1
   introPassthroughOverlayOpacity: 0.72
+  gestureBothPromptSprite: {fileID: 21300000, guid: a1b2c3d4e5f60718293a4b5c6d7e8f90, type: 3}
+  gesturePositiveFirstSprite: {fileID: 21300000, guid: b1c2d3e4f5061728394a5b6c7d8e9f01, type: 3}
+  gestureNegativeFirstSprite: {fileID: 21300000, guid: c1d2e3f40516273849a5b6c7d8e9f012, type: 3}
+  gestureCompleteSprite: {fileID: 21300000, guid: d1e2f3041526374859a6b7c8d9e0f123, type: 3}
   navInformOKHoldSeconds: 2
   extraIntroHoldSeconds: 2
   introOverlayFadeDuration: 0.3
@@ -1558,9 +1563,7 @@ MonoBehaviour:
   - "\uD558\uC9C0\uB9CC \uC544\uC9C1 \uC815\uD655\uD788 \uC5B4\uB514\uC5D0\n\uC228\uC5B4
     \uC788\uB294\uC9C0\uB294 \uBAA8\uB974\uACA0\uC5B4."
   - "\uB124 \uB3C4\uC6C0\uC774 \uD544\uC694\uD574!"
-  missionNoteUnlockedDescription: "\uC624\uB298\uC758 \uBBF8\uC158 \uB178\uD2B8\uAC00
-    \uD65C\uC131\uD654\uB410\uC5B4!\n\uB178\uD2B8\uB97C \uC5F4\uACE0 [\uC2A4\uCE94
-    \uC2DC\uC791]\uC744 \uB20C\uB7EC\uC918."
+  missionNoteUnlockedDescription: "오늘의 미션 안내가 준비됐어!\n검지 핀치로 스캔을 시작해줘."
   interactionSfxSource: {fileID: 0}
   backgroundMusicSource: {fileID: 0}
   yesSfxClip: {fileID: 8300000, guid: 15f9e88b54a7545479771045aecf7a1e, type: 3}
@@ -1634,6 +1637,16 @@ MonoBehaviour:
   forcePageRootCenterAnchor: 1
   applyPageRootSize: 1
   pageRootSize: {x: 1900, y: 1150}
+  placePagesAtPlayerCenter: 1
+  pageCenterDistance: 2.2
+  placeDurryBesideOpenPage: 1
+  pageDurryLeftOffset: 2.1
+  pageDurryHeightOffset: -0.9
+  pageDurryScaleMultiplier: 0.8
+  pageDurryScaleSmoothing: 5
+  pageIdleRecenterSeconds: 20
+  pageOpenFadeDuration: 0.35
+  pageOpenRiseOffset: -180
   placePageBesideDurry: 1
   pageGapFromDurry: 0.5
   pageMinimumSideOffset: 0.75
@@ -1646,7 +1659,7 @@ MonoBehaviour:
   removeLegacyPageGrabComponent: 1
   bringPageRootToFrontWhenOpen: 1
   hideDialogueWhenPageOpens: 1
-  hideNavigationBarWhenPageOpen: 0
+  hideNavigationBarWhenPageOpen: 1
   notePageObject: {fileID: 323477983}
   shopPageObject: {fileID: 996483238}
   myPageObject: {fileID: 1666444105}
@@ -1732,6 +1745,9 @@ MonoBehaviour:
   durryDistance: 2
   durrySideOffset: 0
   durryHeightOffset: -1
+  followDurryDuringOnboarding: 1
+  durryFollowPositionSmoothing: 4
+  durryFollowRotationSmoothing: 5
   durryYawOffset: 180
   durryRootScale: 1
   durryVisualScale: 10
@@ -2757,12 +2773,14 @@ MonoBehaviour:
   followHeadPosition: 1
   followHeadYawOnly: 1
   followSmoothing: 20
-  defaultLocalPosition: {x: 0, y: -0.3, z: 0.3}
+  defaultLocalPosition: {x: 0, y: -0.42, z: 0.4}
   defaultLocalEuler: {x: 60, y: 0, z: 0}
   applyDefaultPoseOnStart: 1
   controlNavigationScale: 1
-  navigationUniformScale: 0.00065
+  navigationUniformScale: 0.00075
+  enableLookDownToOpen: 1
   enforceNavigationScaleEveryFrame: 1
+  hideAfterLookUpSeconds: 3
   applyDefaultScaleOnStart: 0
   defaultLocalScale: {x: 3, y: 3, z: 3}
   drawDebugRay: 0
@@ -9667,6 +9685,7 @@ MonoBehaviour:
   waitForValidCameraTexture: 1
   cameraReadyTimeout: 6
   minimumValidTextureSize: 64
+  autoActivatePassthroughCameraAccess: 1
   scanDuration: 2.1
   inferenceInterval: 0.3
   minimumSuccessfulInferences: 5
@@ -9852,7 +9871,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GraphicRaycaster
-  m_IgnoreReversedGraphics: 1
+  m_IgnoreReversedGraphics: 0
   m_BlockingObjects: 0
   m_BlockingMask:
     serializedVersion: 2
@@ -9953,7 +9972,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Oculus.Interaction::Oculus.Interaction.Surfaces.PlaneSurface
   _facing: 0
-  _doubleSided: 0
+  _doubleSided: 1
 --- !u!114 &1732729701
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9972,7 +9991,7 @@ MonoBehaviour:
   _data: {fileID: 0}
   _pointableElement: {fileID: 1732729698}
   _surfacePatch: {fileID: 1732729702}
-  _enterHoverNormal: 0.15
+  _enterHoverNormal: 0.2
   _enterHoverTangent: 0
   _exitHoverNormal: 0.2
   _exitHoverTangent: 0
@@ -10098,7 +10117,7 @@ MonoBehaviour:
     VelocityExpansionDecayRate: 0.125
     ExitDistance: 0.02
     ReEnterDistance: 0.02
-  _closeDistanceThreshold: 0.001
+  _closeDistanceThreshold: 0.02
   _tiebreakerScore: 0
 --- !u!114 &1732729702
 MonoBehaviour:
